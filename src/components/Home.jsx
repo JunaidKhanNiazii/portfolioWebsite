@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import profileImage from '/image.png'
+import profileImage from '/junaid-ameer-khan-developer.png'
 import resumePDF from '../resume/junaidResume.pdf'
 import { FaGithub, FaLinkedinIn, FaYoutube } from 'react-icons/fa'
 import { SiFiverr } from 'react-icons/si'
@@ -212,7 +212,10 @@ export default function Home() {
             }} />
             <img
               src={profileImage}
-              alt="Junaid Ameer"
+              alt="Junaid Ameer Khan - Full-Stack Developer & AI Engineer"
+              title="Junaid Ameer Khan - Full-Stack Developer & AI Engineer"
+              loading="eager"
+              fetchPriority="high"
               style={{
                 position: 'relative',
                 width: '380px',
