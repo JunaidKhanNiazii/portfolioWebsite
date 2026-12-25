@@ -72,7 +72,7 @@ function DetailNavbar({ onBack }) {
           </button>
 
           {/* Brand */}
-          <button onClick={() => goTo('home')} style={{ fontSize: '1.5rem', fontWeight: 700, textTransform: 'uppercase', color: '#fff', background: 'none', border: 'none', cursor: 'pointer', letterSpacing: '0.05em', fontFamily: 'inherit' }}>
+          <button onClick={() => goTo('home')} className="brand-d" style={{ fontSize: '1.5rem', fontWeight: 700, textTransform: 'uppercase', color: '#fff', background: 'none', border: 'none', cursor: 'pointer', letterSpacing: '0.05em', fontFamily: 'inherit' }}>
             Portfolio
           </button>
 
@@ -115,7 +115,7 @@ function DetailNavbar({ onBack }) {
       {menuOpen && <div onClick={() => setMenuOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 8, backgroundColor: 'rgba(0,0,0,0.5)' }} />}
 
       <style>{`
-        @media(max-width:767px){ .burger-btn-d { display:block !important; } .desktop-nav-d { display:none !important; } }
+        @media(max-width:767px){ .burger-btn-d { display:block !important; } .brand-d { margin-left:1rem; } .desktop-nav-d { display:none !important; } }
         @media(min-width:768px){ .mobile-nav-d { display:none !important; } }
       `}</style>
     </>

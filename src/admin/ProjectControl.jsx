@@ -20,6 +20,7 @@ export default function ProjectControl({ projects, t, saveProject, deleteProject
     setForm({
       title:       p.title || '',
       description: p.description || '',
+      detailedDescription: p.detailedDescription || '',
       githubLink:  p.githubLink || '',
       websiteLink: p.websiteLink || '',
       tags:        (p.tags || []).join(', '),
