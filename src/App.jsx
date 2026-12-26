@@ -76,7 +76,7 @@ function App() {
 
   // Project detail page
   if (currentPage === 'project' && projectId) {
-    return <ProjectDetailPage projectId={projectId} onBack={() => { window.location.hash = ''; setTimeout(() => { document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) }, 100) }} />
+    return <ProjectDetailPage key={projectId} projectId={projectId} onBack={() => { window.location.hash = ''; setTimeout(() => { document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) }, 100) }} />
   }
 
   // Admin route - requires authentication
@@ -92,8 +92,8 @@ function App() {
     <div>
       <Navbar />
       <Home />
-      <About />
       <Projects />
+      <About />
       <Contact />
       <Footer />
       <WhatsAppButton />

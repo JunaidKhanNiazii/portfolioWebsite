@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ACCENT } from './adminTheme'
+import { CATEGORIES, DESCRIPTION_TEMPLATE } from '../projectUtils'
 import { uploadToGithub } from './uploadToGithub'
 
 function FormField({ label, hint, t, children }) {
@@ -28,7 +29,7 @@ function UploadBtn({ label, uploading, onChange, t }) {
   )
 }
 
-export default function ProjectForm({ form, setForm, t, loading, editId, onSubmit, updateCaption, removeGalleryImg }) {
+export default function ProjectForm({ form, setForm, t, loading, editId, maxPosition, onSubmit, updateCaption, removeGalleryImg }) {
   const [coverUploading,   setCoverUploading]   = useState(false)
   const [galleryUploading, setGalleryUploading] = useState(false)
   const [uploadError,      setUploadError]      = useState('')
@@ -94,11 +95,17 @@ export default function ProjectForm({ form, setForm, t, loading, editId, onSubmi
           <FormField label="Title *" t={t}>
             <input style={inp} value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} required placeholder="Project title" />
           </FormField>
+          <FormField label="Category *" t={t}>
+            <select style={inp} aria-label="Category" value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} required>
+              <option value="" disabled>Choose a category</option>
+              {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+            </select>
+          </FormField>
           <FormField label="Tech Tags (comma separated)" t={t}>
             <input style={inp} value={form.tags} onChange={e => setForm(f => ({ ...f, tags: e.target.value }))} placeholder="React, Firebase, Node.js" />
           </FormField>
-          <FormField label="Display Order" hint="Lower number = shown first (0, 1, 2…)" t={t}>
-            <input style={{ ...inp, width: '6rem' }} type="number" min="0" value={form.order ?? 0} onChange={e => setForm(f => ({ ...f, order: Number(e.target.value) }))} />
+          <FormField label="Position" hint="1 = shown first. Other projects move automatically." t={t}>
+            <input style={{ ...inp, width: '6rem' }} aria-label="Position" type="number" min="1" max={maxPosition} required value={form.order} onChange={e => setForm(f => ({ ...f, order: e.target.value }))} />
           </FormField>
         </div>
 
@@ -106,8 +113,14 @@ export default function ProjectForm({ form, setForm, t, loading, editId, onSubmi
           <textarea style={{ ...inp, minHeight: '4rem', resize: 'vertical' }} value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} required placeholder="Brief summary shown on the project card…" />
         </FormField>
 
-        <FormField label="Detailed Description" t={t}>
-          <textarea style={{ ...inp, minHeight: '7rem', resize: 'vertical' }} value={form.detailedDescription || ''} onChange={e => setForm(f => ({ ...f, detailedDescription: e.target.value }))} placeholder="Full project description shown on the detail page…" />
+        <FormField label="Detailed Description" hint="Start a line with ## for a heading, or - for a bullet point." t={t}>
+          {!form.detailedDescription && (
+            <button type="button" onClick={() => setForm(f => ({ ...f, detailedDescription: DESCRIPTION_TEMPLATE }))}
+              style={{ marginBottom: '0.5rem', padding: '0.4rem 0.8rem', borderRadius: '0.5rem', border: `1px solid ${t.border}`, backgroundColor: 'transparent', color: ACCENT, fontSize: '0.82rem', fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer' }}>
+              Use template
+            </button>
+          )}
+          <textarea style={{ ...inp, minHeight: '14rem', resize: 'vertical', lineHeight: 1.6 }} aria-label="Detailed Description" value={form.detailedDescription || ''} onChange={e => setForm(f => ({ ...f, detailedDescription: e.target.value }))} placeholder="Full project description shown on the detail page…" />
         </FormField>
 
         <FormField label="Key Features (one per line)" t={t}>

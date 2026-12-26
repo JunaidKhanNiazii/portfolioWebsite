@@ -4,8 +4,8 @@ import { SiFiverr } from 'react-icons/si'
 const links = {
   Resources: [
     { label: 'Home',       href: '#home' },
-    { label: 'About',      href: '#about' },
     { label: 'Projects',   href: '#projects' },
+    { label: 'About',      href: '#about' },
     { label: 'Contact',    href: '#contact' },
   ],
   'Follow Us': [

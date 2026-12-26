@@ -16,7 +16,7 @@ export default function AdminPage() {
 
   const {
     projects, contacts, certs, unreadCount, toast,
-    saveProject, deleteProject,
+    saveProject, moveProject, deleteProject,
     saveCert, deleteCert,
     markRead, deleteContact,
     logout,
@@ -52,6 +52,7 @@ export default function AdminPage() {
           <ProjectControl
             projects={projects} t={t}
             saveProject={saveProject}
+            moveProject={moveProject}
             deleteProject={deleteProject}
           />
         )}

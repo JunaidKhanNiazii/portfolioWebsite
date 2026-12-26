@@ -20,7 +20,7 @@ export function useT(dark) {
 }
 
 export const emptyForm = {
-  title: '', description: '', detailedDescription: '', githubLink: '', websiteLink: '',
+  title: '', category: '', description: '', detailedDescription: '', githubLink: '', websiteLink: '',
   tags: '', features: '', imageUrl: '', images: [], order: 0,
 }
 
