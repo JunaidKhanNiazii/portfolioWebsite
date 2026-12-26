@@ -1,5 +1,7 @@
 import { FaGithub, FaLinkedinIn, FaYoutube } from 'react-icons/fa'
 import { SiFiverr } from 'react-icons/si'
+import { goTo } from '../navigate'
+import Logo from './Logo'
 
 const links = {
   Resources: [
@@ -27,32 +29,13 @@ const socials = [
   { Icon: SiFiverr,     href: 'https://www.fiverr.com/users/junaiddevpro/',           label: 'Fiverr'   },
 ]
 
-const scrollTo = (href) => {
-  if (href === '#privacy' || href === '#terms') {
-    window.location.hash = href.slice(1)
-    window.scrollTo({ top: 0 })
-    return
-  }
-  if (href.startsWith('#')) {
-    const id = href.slice(1)
-    // if we're on a sub-page (project detail etc.), go home first then scroll
-    const isSubPage = window.location.hash.startsWith('#project/')
-    if (isSubPage) {
-      window.location.hash = ''
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 80)
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    }
-  } else {
-    window.open(href, '_blank', 'noopener noreferrer')
-  }
-}
+const scrollTo = (href) => goTo(href.slice(1))
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer style={{ backgroundColor: 'hsl(240,10%,3%)', borderTop: '1px solid hsl(240,10%,10%)' }}>
+    <footer style={{ backgroundColor: 'var(--site-bg)', borderTop: '1px solid var(--site-line)' }}>
       <div style={{ maxWidth: '75rem', margin: '0 auto', padding: '2.5rem 1.5rem 2rem' }}>
 
         {/* Top row */}
@@ -60,18 +43,10 @@ export default function Footer() {
           {/* Brand */}
           <div style={{ marginBottom: '1.5rem' }}>
             <a href="#home" onClick={e => { e.preventDefault(); scrollTo('#home') }}
-              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
-              <span style={{
-                width: '2rem', height: '2rem', borderRadius: '50%',
-                backgroundColor: 'hsl(217,80%,55%)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: '#fff', fontWeight: 700, fontSize: '0.9rem',
-              }}>J</span>
-              <span style={{ fontSize: '1.4rem', fontWeight: 700, color: 'hsl(220,12%,98%)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                Portfolio
-              </span>
+              style={{ textDecoration: 'none', color: 'var(--site-text)' }}>
+              <Logo />
             </a>
-            <p style={{ marginTop: '0.75rem', fontSize: '0.875rem', color: 'hsl(220,12%,55%)', maxWidth: '18rem', lineHeight: 1.6 }}>
+            <p style={{ marginTop: '0.75rem', fontSize: '0.875rem', color: 'var(--site-muted)', maxWidth: '18rem', lineHeight: 1.6 }}>
               Full-Stack Developer & AI Engineer based in Lahore, Pakistan. Building intelligent, scalable web solutions.
             </p>
           </div>
@@ -80,7 +55,7 @@ export default function Footer() {
           <div className="footer-links">
             {Object.entries(links).map(([heading, items]) => (
               <div key={heading}>
-                <h2 style={{ marginBottom: '1.25rem', fontSize: '0.8rem', fontWeight: 700, color: 'hsl(220,12%,98%)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                <h2 style={{ marginBottom: '1.25rem', fontSize: '0.8rem', fontWeight: 700, color: 'var(--site-text)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                   {heading}
                 </h2>
                 <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -90,9 +65,9 @@ export default function Footer() {
                         onClick={e => { if (href.startsWith('#')) { e.preventDefault(); scrollTo(href) } }}
                         target={href.startsWith('http') ? '_blank' : undefined}
                         rel="noopener noreferrer"
-                        style={{ fontSize: '0.875rem', color: 'hsl(220,12%,55%)', textDecoration: 'none', transition: 'color 0.2s' }}
-                        onMouseEnter={e => e.target.style.color = 'hsl(220,12%,90%)'}
-                        onMouseLeave={e => e.target.style.color = 'hsl(220,12%,55%)'}>
+                        style={{ fontSize: '0.875rem', color: 'var(--site-muted)', textDecoration: 'none', transition: 'color 0.2s' }}
+                        onMouseEnter={e => e.target.style.color = 'var(--site-text)'}
+                        onMouseLeave={e => e.target.style.color = 'var(--site-muted)'}>
                         {label}
                       </a>
                     </li>
@@ -104,16 +79,16 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <hr style={{ margin: '2rem 0', border: 'none', borderTop: '1px solid hsl(240,10%,12%)' }} />
+        <hr style={{ margin: '2rem 0', border: 'none', borderTop: '1px solid var(--site-line)' }} />
 
         {/* Bottom row */}
         <div className="footer-bottom">
-          <span style={{ fontSize: '0.875rem', color: 'hsl(220,12%,45%)' }}>
+          <span style={{ fontSize: '0.875rem', color: 'var(--site-muted)' }}>
             © {year}{' '}
             <a href="#home" onClick={e => { e.preventDefault(); scrollTo('#home') }}
-              style={{ color: 'hsl(220,12%,55%)', textDecoration: 'none' }}
-              onMouseEnter={e => e.target.style.color = 'hsl(220,12%,90%)'}
-              onMouseLeave={e => e.target.style.color = 'hsl(220,12%,55%)'}>
+              style={{ color: 'var(--site-muted)', textDecoration: 'none' }}
+              onMouseEnter={e => e.target.style.color = 'var(--site-text)'}
+              onMouseLeave={e => e.target.style.color = 'var(--site-muted)'}>
               Junaid Ameer Khan™
             </a>. All Rights Reserved.
           </span>
@@ -124,9 +99,9 @@ export default function Footer() {
               <a key={label} href={href} aria-label={label}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                style={{ color: 'hsl(220,12%,50%)', textDecoration: 'none', transition: 'color 0.2s' }}
-                onMouseEnter={e => e.currentTarget.style.color = 'hsl(220,12%,90%)'}
-                onMouseLeave={e => e.currentTarget.style.color = 'hsl(220,12%,50%)'}>
+                style={{ color: 'var(--site-muted)', textDecoration: 'none', transition: 'color 0.2s' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--site-text)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'var(--site-muted)'}>
                 <Icon size={18} />
               </a>
             ))}

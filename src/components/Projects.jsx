@@ -1,32 +1,17 @@
-import { useState, useEffect } from 'react'
-import { collection, getDocs } from 'firebase/firestore'
-import { db } from '../firebase'
 import { useTheme } from '../context/ThemeContext'
-import { CATEGORIES, getCategory, sortProjects } from '../projectUtils'
+import { groupByCategory } from '../projectUtils'
+import useProjects from '../useProjects'
 import ProjectCard from './ProjectCard'
 import './projects.css'
 
-export default function Projects() {
+export default function Projects({ category, onCategory }) {
   const { theme } = useTheme()
-  const [projects, setProjects] = useState([])
-  const [status, setStatus]     = useState('loading')
-  const [filter, setFilter]     = useState('all')
+  const { projects, status } = useProjects()
 
-  useEffect(() => {
-    getDocs(collection(db, 'projects'))
-      .then(snap => {
-        setProjects(sortProjects(snap.docs.map(d => ({ id: d.id, ...d.data() }))))
-        setStatus('ready')
-      })
-      .catch(err => { console.error(err); setStatus('error') })
-  }, [])
-
-  // Only categories that have at least one project
-  const groups = CATEGORIES
-    .map(c => ({ ...c, items: projects.filter(p => getCategory(p) === c.id) }))
-    .filter(g => g.items.length > 0)
-  const shown = filter === 'all' ? groups : groups.filter(g => g.id === filter)
-  const tabs  = [{ id: 'all', label: 'All', items: projects }, ...groups]
+  const groups = groupByCategory(projects)
+  const filter = groups.some(g => g.id === category) ? category : 'all'
+  const shown  = filter === 'all' ? groups : groups.filter(g => g.id === filter)
+  const tabs   = [{ id: 'all', label: 'All', items: projects }, ...groups]
 
   return (
     <section id="projects" className={`pj pj-section ${theme === 'dark' ? 'pj--dark' : ''}`}>
@@ -45,7 +30,7 @@ export default function Projects() {
             <div className="pj-tabs" role="group" aria-label="Filter projects by category">
               {tabs.map(tab => (
                 <button key={tab.id} type="button" className="pj-tab"
-                  aria-pressed={filter === tab.id} onClick={() => setFilter(tab.id)}>
+                  aria-pressed={filter === tab.id} onClick={() => onCategory(tab.id)}>
                   {tab.label}<span className="pj-count">{tab.items.length}</span>
                 </button>
               ))}

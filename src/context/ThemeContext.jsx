@@ -2,30 +2,24 @@ import { createContext, useContext, useState, useEffect } from 'react'
 
 const ThemeContext = createContext()
 
+// index.html sets the class before the first paint, using the same key and the same default
+const STORAGE_KEY = 'site-theme'
+
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('light')
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains('light') ? 'light' : 'dark'
+  )
 
   useEffect(() => {
     const root = document.documentElement
-    
-    // Remove both classes first
     root.classList.remove('light', 'dark')
-    
-    // Add the current theme class
     root.classList.add(theme)
-    
-    // Save to localStorage
-    localStorage.setItem('theme', theme)
-    
-    console.log('Theme changed to:', theme)
   }, [theme])
 
   const toggleTheme = () => {
-    setTheme(prev => {
-      const newTheme = prev === 'light' ? 'dark' : 'light'
-      console.log('Toggling theme from', prev, 'to', newTheme)
-      return newTheme
-    })
+    const next = theme === 'light' ? 'dark' : 'light'
+    setTheme(next)
+    try { localStorage.setItem(STORAGE_KEY, next) } catch { /* storage is blocked: the choice lasts for this visit */ }
   }
 
   return (

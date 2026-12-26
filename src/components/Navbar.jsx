@@ -1,149 +1,141 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { FiChevronDown, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi'
+import { useTheme } from '../context/ThemeContext'
+import { groupByCategory } from '../projectUtils'
+import { goTo } from '../navigate'
+import useProjects from '../useProjects'
+import Logo from './Logo'
+import './navbar.css'
 
-const navItems = [
-  { id: 'home', label: 'Home' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
-]
-
-export default function Navbar() {
+// `solid` keeps the bar filled in on pages without the hero behind it
+export default function Navbar({ solid = false }) {
+  const { theme, toggleTheme } = useTheme()
+  const { projects } = useProjects()
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileProjects, setMobileProjects] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const menuArea = useRef(null)
+  const menuButton = useRef(null)
+  const closeTimer = useRef(null)
+  const groups = groupByCategory(projects)
 
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    setMenuOpen(false)
-  }
+  const closeAll = () => { clearTimeout(closeTimer.current); setMenuOpen(false); setMobileOpen(false); setMobileProjects(false) }
+  const open = (hash) => { closeAll(); goTo(hash) }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY >= 75)
-    window.addEventListener('scroll', onScroll)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth >= 768) setMobileOpen(false); else setMenuOpen(false) }
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      if (menuArea.current?.contains(document.activeElement)) menuButton.current?.focus()
+      setMenuOpen(false); setMobileOpen(false)
+    }
+    const onPress = (e) => { if (!menuArea.current?.contains(e.target)) setMenuOpen(false) }
     window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPress)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPress)
+      clearTimeout(closeTimer.current)
+    }
   }, [])
+
+  // The short delay lets the pointer cross from the button to the menu
+  const onEnter = (e) => { if (e.pointerType === 'mouse') { clearTimeout(closeTimer.current); setMenuOpen(true) } }
+  const onLeave = (e) => { if (e.pointerType === 'mouse') closeTimer.current = setTimeout(() => setMenuOpen(false), 180) }
+  const onBlur = (e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenuOpen(false) }
+
+  // With a mouse the menu is already open on hover, so a click goes to all projects.
+  // Touch and keyboard have no hover, so there it opens and closes the menu.
+  const pointer = useRef('')
+  const onProjectsClick = () => {
+    if (pointer.current === 'mouse') open('projects')
+    else setMenuOpen(o => !o)
+    pointer.current = ''
+  }
 
   return (
     <>
-      <header style={{
-        position: 'fixed', top: 0, left: 0, zIndex: 100, width: '100%',
-        transition: 'background 0.35s ease, box-shadow 0.35s ease',
-        backgroundColor: scrolled ? 'hsl(240,10%,6%)' : 'transparent',
-        boxShadow: scrolled ? '0 4px 6px -1px rgba(0,0,0,.3)' : 'none',
-      }}>
-        <nav style={{
-          display: 'flex', alignItems: 'center', height: '4rem',
-          maxWidth: '75rem', margin: '0 auto', padding: '0 1.5rem',
-        }}>
-          {/* Brand */}
-          <a href="#" onClick={e => { e.preventDefault(); scrollTo('home') }} style={{
-            fontSize: '1.5rem', fontWeight: 700, textTransform: 'uppercase',
-            color: '#fff', textDecoration: 'none', letterSpacing: '0.05em',
-          }}>
-            Portfolio
+      <header className={`nav ${solid || scrolled || mobileOpen || menuOpen ? 'nav--solid' : ''}`}>
+        <nav className="nav-row" aria-label="Main">
+          <a className="nav-brand" href="#home" onClick={e => { e.preventDefault(); open('home') }}>
+            <Logo />
           </a>
 
-          {/* Burger — mobile only, right side */}
-          <button onClick={() => setMenuOpen(p => !p)} aria-label="Toggle menu" style={{
-            display: 'none', marginLeft: 'auto', position: 'relative', zIndex: 10,
-            width: '1.5rem', height: '1rem', background: 'none', border: 'none',
-            padding: 0, cursor: 'pointer', flexShrink: 0,
-          }} className="burger-btn">
-            <span style={{ ...line, top: 0, transform: menuOpen ? 'rotate(135deg)' : 'none', marginTop: menuOpen ? '0.5rem' : 0 }} />
-            <span style={{ ...line, top: '0.5rem', width: menuOpen ? '100%' : '70%', opacity: menuOpen ? 0 : 1 }} />
-            <span style={{ ...line, top: menuOpen ? '0.5rem' : '1rem', transform: menuOpen ? 'rotate(-135deg)' : 'none' }} />
-          </button>
+          <ul className="nav-links">
+            <li><button type="button" className="nav-link" onClick={() => open('home')}>Home</button></li>
+            <li ref={menuArea} onPointerEnter={onEnter} onPointerLeave={onLeave} onBlur={onBlur}>
+              <button ref={menuButton} type="button" className="nav-link" aria-expanded={menuOpen} aria-controls="projects-menu"
+                onPointerDown={e => { pointer.current = e.pointerType }} onClick={onProjectsClick}>
+                Projects <FiChevronDown size={16} aria-hidden="true" />
+              </button>
+              {menuOpen && (
+                <div id="projects-menu" className="nav-menu">
+                  {groups.map(group => (
+                    <div key={group.id}>
+                      <button type="button" className="nav-cat" onClick={() => open(`projects/${group.id}`)}>
+                        {group.label}<span>{group.items.length}</span>
+                      </button>
+                      <ul>
+                        {group.items.map(p => (
+                          <li key={p.id}><a href={`#project/${p.id}`} onClick={closeAll}>{p.title}</a></li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <button type="button" className="nav-all" onClick={() => open('projects')}>View all projects</button>
+                </div>
+              )}
+            </li>
+            <li><button type="button" className="nav-link" onClick={() => open('about')}>About</button></li>
+            <li><button type="button" className="nav-link" onClick={() => open('contact')}>Contact</button></li>
+          </ul>
 
-          {/* Desktop nav */}
-          <div className="desktop-nav" style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '2rem' }}>
-            <ul style={{ display: 'flex', gap: '2rem', listStyle: 'none', margin: 0, padding: 0 }}>
-              {navItems.map(item => (
-                <li key={item.id}>
-                  <button onClick={() => scrollTo(item.id)} style={{
-                    background: 'none', border: 'none', cursor: 'pointer',
-                    fontSize: '1rem', fontWeight: 500, color: 'hsl(220,12%,98%)',
-                    fontFamily: 'inherit', padding: 0,
-                  }}>
-                    {item.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <button onClick={() => scrollTo('contact')} style={{
-              fontSize: '1rem', fontWeight: 500, fontFamily: 'inherit',
-              color: '#fff', backgroundColor: 'hsl(217,80%,55%)',
-              padding: '0.45rem 1.25rem', borderRadius: '3rem',
-              border: 'none', cursor: 'pointer',
-              boxShadow: '0 4px 6px -1px rgba(0,0,0,.2)',
-            }}>
-              Discover
+          <div className="nav-tools">
+            <button type="button" className="nav-theme" onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+              {theme === 'dark' ? <FiSun size={20} /> : <FiMoon size={20} />}
+            </button>
+            <button type="button" className="nav-cta" onClick={() => open('contact')}>Discover</button>
+            <button type="button" className="nav-burger" aria-label="Menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(o => !o)}>
+              {mobileOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>
           </div>
         </nav>
 
-        {/* Mobile dropdown */}
-        <div className="mobile-nav" style={{
-          position: 'fixed', top: menuOpen ? 0 : '-100%', left: 0,
-          width: '100%', paddingBlock: '5rem 2rem',
-          backgroundColor: 'hsl(240,10%,6%)',
-          boxShadow: '0 4px 6px -1px rgba(0,0,0,.3)',
-          transition: 'top 0.3s ease', zIndex: 9,
-        }}>
-          <ul style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem', listStyle: 'none', margin: 0, padding: 0 }}>
-            {navItems.map(item => (
-              <li key={item.id}>
-                <button onClick={() => scrollTo(item.id)} style={{
-                  background: 'none', border: 'none', cursor: 'pointer',
-                  fontSize: '1rem', fontWeight: 500, color: 'hsl(220,12%,98%)',
-                  textTransform: 'uppercase', fontFamily: 'inherit',
-                }}>
-                  {item.label}
+        {mobileOpen && (
+          <div className="nav-mobile">
+            <ul>
+              <li><button type="button" onClick={() => open('home')}>Home</button></li>
+              <li>
+                <button type="button" className="nav-link" aria-expanded={mobileProjects} onClick={() => setMobileProjects(o => !o)}>
+                  Projects <FiChevronDown size={20} aria-hidden="true" />
                 </button>
+                {mobileProjects && (
+                  <ul>
+                    <li><button type="button" onClick={() => open('projects')}>All projects <span>{projects.length || ''}</span></button></li>
+                    {groups.map(g => (
+                      <li key={g.id}><button type="button" onClick={() => open(`projects/${g.id}`)}>{g.label} <span>{g.items.length}</span></button></li>
+                    ))}
+                  </ul>
+                )}
               </li>
-            ))}
-            <li>
-              <button onClick={() => scrollTo('contact')} style={{
-                fontSize: '1rem', fontWeight: 500, fontFamily: 'inherit',
-                color: '#fff', backgroundColor: 'hsl(217,80%,55%)',
-                padding: '0.45rem 1.25rem', borderRadius: '3rem',
-                border: 'none', cursor: 'pointer',
-              }}>
-                Discover
-              </button>
-            </li>
-          </ul>
-        </div>
+              <li><button type="button" onClick={() => open('about')}>About</button></li>
+              <li><button type="button" onClick={() => open('contact')}>Contact</button></li>
+            </ul>
+          </div>
+        )}
       </header>
-
-      {/* Overlay */}
-      {menuOpen && (
-        <div onClick={() => setMenuOpen(false)} style={{
-          position: 'fixed', inset: 0, zIndex: 8,
-          backgroundColor: 'rgba(0,0,0,0.5)',
-        }} />
-      )}
-
-      <style>{`
-        @media (max-width: 767px) {
-          .burger-btn { display: block !important; }
-          .desktop-nav { display: none !important; }
-        }
-        @media (min-width: 768px) {
-          .mobile-nav { display: none !important; }
-        }
-      `}</style>
+      {mobileOpen && <div className="nav-shade" onClick={closeAll} />}
     </>
   )
-}
-
-const line = {
-  position: 'absolute', left: 0, display: 'block',
-  width: '100%', height: '2px',
-  backgroundColor: 'hsl(220,12%,98%)',
-  transition: 'all 0.25s ease',
 }

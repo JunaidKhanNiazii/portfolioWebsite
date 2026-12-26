@@ -2,6 +2,7 @@ import { useTheme } from '../context/ThemeContext'
 import { useEffect, useRef, useState } from 'react'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
+import Experience from './Experience'
 import aboutImage from '../assets/agile.webp'
 const aboutImage2 = 'https://www.amazing7.com/images/infographic%207%20step-01.jpg'
 
@@ -25,13 +26,14 @@ const stats = [
 ]
 
 const skills = [
-  { name: 'React.js',        level: 85 },
-  { name: 'JavaScript',      level: 80 },
-  { name: 'Node.js',         level: 70 },
-  { name: 'Python',          level: 75 },
-  { name: 'Machine Learning',level: 65 },
-  { name: 'Firebase',        level: 75 },
-  { name: 'Tailwind CSS',    level: 90 },
+  { group: 'AI, RAG and automation', items: 'RAG pipelines, embeddings, pgvector, OpenAI API, Claude API, Claude Code, machine learning, workflow automation' },
+  { group: 'Backend architecture',   items: 'Node.js, Express.js, Python, REST APIs, WebSockets, JWT, RBAC, scalable multi-tenant systems' },
+  { group: 'AWS deployment and DevOps', items: 'AWS, Docker, GitHub Actions CI/CD, Vercel' },
+  { group: 'Version control',        items: 'Git and GitHub' },
+  { group: 'Manual and automated testing', items: 'Playwright, Postman, k6 load and concurrency testing' },
+  { group: 'Website security and performance', items: 'Access control, API protection, security checks, performance optimization' },
+  { group: 'Databases',              items: 'PostgreSQL, MySQL, Firebase' },
+  { group: 'Frontend',               items: 'React.js, Next.js, JavaScript, TypeScript, Tailwind CSS' },
 ]
 
 function useCounter(target, duration, triggered) {
@@ -152,8 +154,6 @@ export default function About() {
     heading:         dark ? 'hsl(220,12%,98%)' : 'hsl(240,10%,8%)',
     subheading:      dark ? 'hsl(217,80%,65%)' : 'hsl(217,80%,50%)',
     body:            dark ? 'hsl(220,12%,65%)' : 'hsl(220,10%,40%)',
-    skillBg:         dark ? 'hsl(240,10%,15%)' : 'hsl(220,15%,88%)',
-    skillFill:       'hsl(217,80%,55%)',
     statValue:       'hsl(217,80%,55%)',
     iconColor:       'hsl(217,80%,55%)',
     shadow:          dark ? '0 8px 32px rgba(0,0,0,0.4)' : '0 8px 32px rgba(0,0,0,0.08)',
@@ -179,7 +179,7 @@ export default function About() {
           <p style={{ color: t.subheading, fontWeight: 600, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Who I Am</p>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', fontWeight: 700, color: t.heading, margin: '0 0 1rem', lineHeight: 1.2 }}>About Me</h2>
           <p style={{ color: t.body, fontSize: '1.05rem', maxWidth: '42rem', margin: '0 auto', lineHeight: 1.7 }}>
-            A passionate Full-Stack Developer & AI Engineer from Pakistan, building intelligent web applications, solving real-world problems with clean code and modern technology.
+            Backend & AI Automation Developer from Pakistan, focused on RAG, automation and scalable backend systems on AWS.
           </p>
         </div>
 
@@ -203,12 +203,12 @@ export default function About() {
         {/* Bio + Skills */}
         <div className="about-grid" style={{ display: 'grid', gap: '3rem', alignItems: 'start' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            <h3 style={{ fontSize: '1.6rem', fontWeight: 700, color: t.heading, margin: 0 }}>Full-Stack Developer & AI Engineer</h3>
+            <h3 style={{ fontSize: '1.6rem', fontWeight: 700, color: t.heading, margin: 0 }}>Backend & AI Automation Developer</h3>
             <p style={{ color: t.body, lineHeight: 1.8, margin: 0 }}>
-              I'm <strong style={{ color: t.heading }}>Junaid Ameer Khan</strong>, a Full-Stack Developer & AI Engineer based in Lahore, Pakistan with a strong focus on web development and AI engineering. I build intelligent, scalable applications that solve real-world problems.
+              I'm <strong style={{ color: t.heading }}>Junaid Ameer Khan</strong>, a Backend & AI Automation Developer based in Lahore, Pakistan. I build RAG applications that answer from a company's own data, and the APIs, databases and access control behind them.
             </p>
             <p style={{ color: t.body, lineHeight: 1.8, margin: 0 }}>
-              I work with React, Node.js, Python, and Firebase — and I'm deeply interested in machine learning and AI-driven solutions. I enjoy breaking down complex problems into clean, maintainable code.
+              At AXIS Cyber Technology I work on SchoolOS, a multi-school support platform, and deploy and maintain it on AWS. I work mainly with Node.js, PostgreSQL and the OpenAI and Claude APIs, and use Claude Code in my development workflow.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {[
@@ -230,19 +230,18 @@ export default function About() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: t.heading, margin: '0 0 0.5rem' }}>Technical Skills</h3>
-            {skills.map(({ name, level }) => (
-              <div key={name}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                  <span style={{ color: t.heading, fontWeight: 500, fontSize: '0.95rem' }}>{name}</span>
-                  <span style={{ color: t.subheading, fontWeight: 600, fontSize: '0.9rem' }}>{level}%</span>
+            <dl style={{ margin: 0 }}>
+              {skills.map(({ group, items }) => (
+                <div key={group} style={{ padding: '0.85rem 0', borderTop: `1px solid ${t.border}` }}>
+                  <dt style={{ color: t.heading, fontWeight: 600, fontSize: '1rem' }}>{group}</dt>
+                  <dd style={{ margin: '0.2rem 0 0', color: t.body, fontSize: '0.95rem', lineHeight: 1.6 }}>{items}</dd>
                 </div>
-                <div style={{ height: '6px', borderRadius: '99px', backgroundColor: t.skillBg, overflow: 'hidden' }}>
-                  <div style={{ height: '100%', width: triggered ? `${level}%` : '0%', borderRadius: '99px', backgroundColor: t.skillFill, transition: 'width 1s ease' }} />
-                </div>
-              </div>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
+
+        <Experience t={t} />
       </div>
 
         {/* Certifications & Achievements */}

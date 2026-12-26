@@ -27,7 +27,7 @@
 /* ── Projects section ── */
 .pj-section { padding: 5.5rem 0; }
 .pj-title { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.15; color: var(--pj-heading); margin: 0 0 .75rem; text-align: center; }
-.pj-lead { max-width: 38rem; margin: 0 auto; text-align: center; text-wrap: balance; font-size: 1.05rem; line-height: 1.65; }
+.pj-lead { max-width: 52rem; margin: 0 auto; text-align: center; text-wrap: balance; font-size: 1.05rem; line-height: 1.65; }
 
 .pj-tabs { display: flex; justify-content: safe center; gap: 1.75rem; margin: 2.25rem 0 2.75rem; border-bottom: 1px solid var(--pj-line); overflow-x: auto; scrollbar-width: none; }
 .pj-tabs::-webkit-scrollbar { display: none; }

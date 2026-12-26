@@ -1,8 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Use the visitor's saved theme before the first paint -->
+    <script>try { if (localStorage.getItem('site-theme') === 'light') document.documentElement.className = 'light' } catch (e) {}</script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />

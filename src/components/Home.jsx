@@ -31,7 +31,7 @@ export default function Home() {
   return (
     <section id="home" style={{
       minHeight: '100vh',
-      backgroundColor: 'hsl(240,10%,3%)',
+      backgroundColor: 'var(--site-bg)', transition: 'background-color 0.3s',
       display: 'flex',
       alignItems: 'center',
       padding: '6rem 0 3rem',
@@ -66,14 +66,14 @@ export default function Home() {
         zIndex: 10,
         visibility: 'hidden',
       }}>
-        <span style={{ width: '1.5px', height: '3rem', backgroundColor: 'hsl(220,12%,30%)' }} />
+        <span style={{ width: '1.5px', height: '3rem', backgroundColor: 'var(--hero-line)' }} />
         {socials.map(({ href, label, Icon }, i) => (
           <a key={label} href={href} title={label}
             target="_blank" rel="noopener noreferrer"
             className="social-icon-link"
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: 'hsl(220,12%,60%)', textDecoration: 'none',
+              color: 'var(--hero-icon)', textDecoration: 'none',
               transition: 'color 0.2s, transform 0.2s',
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateX(0)' : 'translateX(20px)',
@@ -83,7 +83,7 @@ export default function Home() {
             <Icon size={16} />
           </a>
         ))}
-        <span style={{ width: '1.5px', height: '3rem', backgroundColor: 'hsl(220,12%,30%)' }} />
+        <span style={{ width: '1.5px', height: '3rem', backgroundColor: 'var(--hero-line)' }} />
       </div>
 
       <div style={{ maxWidth: '75rem', margin: '0 auto', padding: '0 4rem 0 1.5rem', width: '100%' }}>
@@ -102,8 +102,8 @@ export default function Home() {
             <span style={{
               padding: '0.3rem 1rem',
               borderRadius: '3rem',
-              border: '1px solid hsl(217,80%,40%)',
-              color: 'hsl(217,80%,65%)',
+              border: '1px solid var(--hero-pill)',
+              color: 'var(--hero-accent)',
               fontSize: '0.8rem',
               fontWeight: 500,
               letterSpacing: '0.05em',
@@ -121,7 +121,7 @@ export default function Home() {
               fontSize: 'clamp(2.65rem, 6vw, 4rem)',
               fontWeight: 700,
               lineHeight: 1.15,
-              color: 'hsl(220,12%,98%)',
+              color: 'var(--site-text)',
               margin: 0,
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(24px)',
@@ -134,7 +134,7 @@ export default function Home() {
             <p style={{
               fontSize: '1rem',
               lineHeight: 1.6,
-              color: 'hsl(220,12%,65%)',
+              color: 'var(--hero-body)',
               maxWidth: '28rem',
               margin: 0,
               opacity: visible ? 1 : 0,
@@ -173,9 +173,9 @@ export default function Home() {
               {socials.map(({ href, label, Icon }) => (
                 <a key={label} href={href} title={label}
                   target="_blank" rel="noopener noreferrer"
-                  style={{ color: 'hsl(220,12%,60%)', textDecoration: 'none', transition: 'color 0.2s' }}
-                  onMouseEnter={e => e.currentTarget.style.color = 'hsl(217,80%,65%)'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'hsl(220,12%,60%)'}>
+                  style={{ color: 'var(--hero-icon)', textDecoration: 'none', transition: 'color 0.2s' }}
+                  onMouseEnter={e => e.currentTarget.style.color = 'var(--hero-accent)'}
+                  onMouseLeave={e => e.currentTarget.style.color = 'var(--hero-icon)'}>
                   <Icon size={18} />
                 </a>
               ))}
@@ -200,7 +200,7 @@ export default function Home() {
               width: '440px',
               height: '440px',
               borderRadius: '50%',
-              border: '2px dashed hsl(217,80%,30%)',
+              border: '2px dashed var(--hero-ring)',
               animation: 'spin-slow 18s linear infinite',
             }} />
             <div style={{
@@ -208,7 +208,7 @@ export default function Home() {
               width: '420px',
               height: '420px',
               borderRadius: '50%',
-              backgroundColor: 'hsl(240,10%,10%)',
+              backgroundColor: 'var(--hero-disc)',
             }} />
             <img
               src={profileImage}
@@ -297,7 +297,7 @@ export default function Home() {
           .mobile-socials { display: none !important; }
         }
 
-        .social-icon-link:hover { color: hsl(217,80%,65%) !important; transform: scale(1.2) !important; }
+        .social-icon-link:hover { color: var(--hero-accent) !important; transform: scale(1.2) !important; }
         @keyframes spin-slow { to { transform: rotate(360deg); } }
       `}</style>
     </section>
@@ -307,8 +307,8 @@ export default function Home() {
 const btnDark = {
   display: 'inline-flex', alignItems: 'center',
   fontFamily: 'inherit', fontSize: '1rem', fontWeight: 500,
-  color: 'hsl(220,12%,98%)',
-  backgroundColor: 'hsl(240,10%,15%)',
+  color: 'var(--site-text)',
+  backgroundColor: 'var(--hero-btn)',
   padding: '0.55rem 1.4rem', borderRadius: '3rem',
   border: 'none', cursor: 'pointer',
   boxShadow: '0 4px 6px -1px rgba(0,0,0,.3)',

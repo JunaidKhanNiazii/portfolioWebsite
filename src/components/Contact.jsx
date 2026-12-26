@@ -81,10 +81,10 @@ export default function Contact() {
       <div style={{ flexShrink: 0, backgroundColor: t.iconBg, borderRadius: '0.5rem', padding: '0.75rem', color: t.iconColor }}>
         {icon}
       </div>
-      <div>
+      <div style={{ minWidth: 0 }}>
         <p style={{ fontWeight: 700, color: t.heading, marginBottom: '0.25rem', fontSize: '0.95rem' }}>{title}</p>
         {lines.map((l, i) => (
-          <p key={i} style={{ color: t.body, fontSize: '0.875rem', margin: 0 }}>{l}</p>
+          <p key={i} style={{ color: t.body, fontSize: '0.875rem', margin: 0, overflowWrap: 'anywhere' }}>{l}</p>
         ))}
       </div>
     </div>
@@ -143,7 +143,7 @@ export default function Contact() {
                 </div>
               )}
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem 1.5rem', marginBottom: '1.25rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.25rem 1.5rem', marginBottom: '1.25rem' }}>
                 <div>
                   <label htmlFor="firstName" style={labelStyle}>First name</label>
                   <input type="text" id="firstName" name="firstName" autoComplete="given-name"
@@ -223,12 +223,12 @@ export default function Contact() {
       <style>{`
         .contact-inner {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 3rem;
         }
         @media (min-width: 1024px) {
           .contact-inner {
-            grid-template-columns: 5fr 7fr;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
           }
         }
       `}</style>

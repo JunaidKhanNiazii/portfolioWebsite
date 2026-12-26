@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth'
 import { auth } from '../firebase'
 import { useTheme } from '../context/ThemeContext'
+import Logo from '../components/Logo'
 
 // ── view states: 'login' | 'forgot' | 'forgot-sent'
 export default function Login({ onLoginSuccess }) {
@@ -9,9 +10,9 @@ export default function Login({ onLoginSuccess }) {
   const dark = theme === 'dark'
 
   const [view, setView]         = useState('login')
-  const [email, setEmail]       = useState('')
+  const [email, setEmail]       = useState(() => localStorage.getItem('adminEmail') || '')
   const [password, setPassword] = useState('')
-  const [remember, setRemember] = useState(false)
+  const [remember, setRemember] = useState(() => !!localStorage.getItem('adminEmail'))
   const [showPw, setShowPw]     = useState(false)
   const [error, setError]       = useState('')
   const [loading, setLoading]   = useState(false)
@@ -75,9 +76,8 @@ export default function Login({ onLoginSuccess }) {
 
       {/* Brand */}
       <a href="#" onClick={e => { e.preventDefault(); window.location.hash = '' }}
-        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem', textDecoration: 'none' }}>
-        <span style={{ width: '2rem', height: '2rem', borderRadius: '50%', backgroundColor: 'hsl(217,80%,55%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '0.9rem' }}>J</span>
-        <span style={{ fontSize: '1.4rem', fontWeight: 700, color: t.heading, letterSpacing: '0.03em' }}>Junaid Khan</span>
+        style={{ display: 'flex', alignItems: 'center', marginBottom: '1.5rem', textDecoration: 'none', color: t.heading }}>
+        <Logo />
       </a>
 
       {/* Card */}

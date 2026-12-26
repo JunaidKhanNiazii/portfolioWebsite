@@ -4,6 +4,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colors for the navbar, hero and footer. Dark is the default. */
+:root {
+  --site-bg: hsl(240, 10%, 3%);
+  --site-bar: hsl(240, 10%, 6%);
+  --site-soft: hsl(240, 8%, 14%);
+  --site-line: hsl(240, 8%, 16%);
+  --site-text: hsl(220, 12%, 98%);
+  --site-muted: hsl(220, 12%, 65%);
+  --site-accent: hsl(217, 85%, 70%);
+  --hero-body: hsl(220, 12%, 65%);
+  --hero-icon: hsl(220, 12%, 60%);
+  --hero-line: hsl(220, 12%, 30%);
+  --hero-accent: hsl(217, 80%, 65%);
+  --hero-ring: hsl(217, 80%, 30%);
+  --hero-pill: hsl(217, 80%, 40%);
+  --hero-disc: hsl(240, 10%, 10%);
+  --hero-btn: hsl(240, 10%, 15%);
+  color-scheme: dark;
+}
+:root.light {
+  --site-bg: #fff;
+  --site-bar: #fff;
+  --site-soft: hsl(220, 22%, 94%);
+  --site-line: hsl(220, 18%, 88%);
+  --site-text: hsl(230, 20%, 10%);
+  --site-muted: hsl(220, 10%, 36%);
+  --site-accent: hsl(217, 80%, 42%);
+  --hero-body: hsl(220, 10%, 36%);
+  --hero-icon: hsl(220, 10%, 40%);
+  --hero-line: hsl(220, 14%, 75%);
+  --hero-accent: hsl(217, 80%, 42%);
+  --hero-ring: hsl(217, 70%, 72%);
+  --hero-pill: hsl(217, 60%, 72%);
+  --hero-disc: hsl(217, 45%, 93%);
+  --hero-btn: hsl(220, 22%, 92%);
+  color-scheme: light;
+}
+
 html {
   scroll-behavior: smooth;
   font-size: 100%;
@@ -15,8 +53,8 @@ body {
   font-size: clamp(1rem, 2vw, 1.125rem);
   font-weight: 400;
   line-height: 1.5;
-  color: hsl(220, 12%, 98%);
-  background-color: hsl(240, 10%, 3%);
+  color: var(--site-text);
+  background-color: var(--site-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -39,3 +77,8 @@ section {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+.logo { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.2rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+.logo svg { flex: none; }
+.logo-dev { font-weight: 500; color: var(--site-accent); }
+@media (max-width: 340px) { .logo { font-size: 1.05rem; } }

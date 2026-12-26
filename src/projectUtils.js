@@ -18,6 +18,11 @@ export function getCategory(project) {
   return 'website'
 }
 
+// Categories with their projects, leaving out empty ones
+export const groupByCategory = (projects) => CATEGORIES
+  .map(c => ({ ...c, items: projects.filter(p => getCategory(p) === c.id) }))
+  .filter(g => g.items.length > 0)
+
 export const categoryLabel = (project) =>
   CATEGORIES.find(c => c.id === getCategory(project)).label
 
