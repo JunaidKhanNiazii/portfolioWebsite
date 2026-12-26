@@ -15,12 +15,20 @@ import ProjectDetailPage from './components/ProjectDetailPage'
 import WhatsAppButton from './components/WhatsAppButton'
 import './App.css'
 
+// Which page the URL hash points to
+function readRoute() {
+  const hash = window.location.hash.slice(1)
+  if (hash.startsWith('project/')) return { page: 'project', projectId: hash.replace('project/', '') }
+  if (hash === 'admin' || hash === 'privacy' || hash === 'terms') return { page: hash, projectId: null }
+  return { page: 'home', projectId: null }
+}
+
 function App() {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [isAdminRoute, setIsAdminRoute] = useState(false)
-  const [currentPage, setCurrentPage] = useState('home')
-  const [projectId, setProjectId]     = useState(null)
+  const [route, setRoute] = useState(readRoute)
+  const { page: currentPage, projectId } = route
+  const isAdminRoute = currentPage === 'admin'
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -32,17 +40,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    // Check if URL is admin route
-    const handleHashChange = () => {
-      const hash = window.location.hash.slice(1)
-      setIsAdminRoute(hash === 'admin')
-      if (hash === 'privacy') { setCurrentPage('privacy'); setProjectId(null) }
-      else if (hash === 'terms') { setCurrentPage('terms'); setProjectId(null) }
-      else if (hash.startsWith('project/')) { setCurrentPage('project'); setProjectId(hash.replace('project/', '')) }
-      else { setCurrentPage('home'); setProjectId(null) }
-    }
-
-    handleHashChange()
+    const handleHashChange = () => setRoute(readRoute())
     window.addEventListener('hashchange', handleHashChange)
     
     return () => window.removeEventListener('hashchange', handleHashChange)
@@ -50,10 +48,11 @@ function App() {
 
   const handleLoginSuccess = () => {
     window.location.hash = 'admin'
-    setIsAdminRoute(true)
+    setRoute(readRoute())
   }
 
-  if (loading) {
+  // Only the admin page needs to wait for the login check
+  if (loading && isAdminRoute) {
     return (
       <div className="min-h-screen bg-gray-100 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
@@ -66,7 +65,7 @@ function App() {
 
   const goHome = () => {
     window.location.hash = ''
-    setCurrentPage('home')
+    setRoute(readRoute())
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import profileImage from '/junaid-ameer-khan-developer.png'
+import profileImage from '/junaid-ameer-khan.jpg'
 import resumePDF from '../resume/junaidResume.pdf'
 import { FaGithub, FaLinkedinIn, FaYoutube } from 'react-icons/fa'
 import { SiFiverr } from 'react-icons/si'

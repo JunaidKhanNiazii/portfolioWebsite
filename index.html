@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/junaid-ameer-khan-developer.png" />
-    <link rel="apple-touch-icon" href="/junaid-ameer-khan-developer.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
 
     <!-- Primary SEO -->
     <title>Junaid Ameer Khan | Full-Stack Developer & AI Engineer | React, Node.js, Python | jdseller</title>
@@ -30,9 +30,9 @@
     <meta property="og:url" content="https://junaidportfolio-black.vercel.app/" />
     <meta property="og:title" content="Junaid Ameer Khan | Full-Stack Developer & AI Engineer | jdseller" />
     <meta property="og:description" content="Full-Stack Developer & AI Engineer from Pakistan — building intelligent, scalable web applications with React, Node.js, Python & Firebase. 15+ projects completed. Hire me on Fiverr (jdseller)." />
-    <meta property="og:image" content="https://junaidportfolio-black.vercel.app/junaid-ameer-khan-developer.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://junaidportfolio-black.vercel.app/junaid-ameer-khan.jpg" />
+    <meta property="og:image:width" content="1122" />
+    <meta property="og:image:height" content="1402" />
     <meta property="og:image:alt" content="Junaid Ameer Khan - Full-Stack Developer" />
     <meta property="og:site_name" content="Junaid Ameer Khan Portfolio" />
     <meta property="og:locale" content="en_US" />
@@ -41,7 +41,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Junaid Ameer Khan | Full-Stack Developer & AI Engineer" />
     <meta name="twitter:description" content="Full-Stack Developer & AI Engineer — React, Node.js, Python, Firebase, Machine Learning. 15+ projects completed." />
-    <meta name="twitter:image" content="https://junaidportfolio-black.vercel.app/junaid-ameer-khan-developer.png" />
+    <meta name="twitter:image" content="https://junaidportfolio-black.vercel.app/junaid-ameer-khan.jpg" />
     <meta name="twitter:image:alt" content="Junaid Ameer Khan Portfolio" />
     <meta name="twitter:creator" content="@jdseller" />
 
@@ -58,10 +58,17 @@
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://junaidportfolio-black.vercel.app/#person",
       "name": "Junaid Ameer Khan",
       "alternateName": ["jdseller", "junaid developer", "Junaid Khan Niazii", "JunaidKhanNiazii", "junaiddevpro"],
       "url": "https://junaidportfolio-black.vercel.app/",
-      "image": "https://junaidportfolio-black.vercel.app/junaid-ameer-khan-developer.png",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://junaidportfolio-black.vercel.app/junaid-ameer-khan.jpg",
+        "width": 1122,
+        "height": 1402,
+        "caption": "Junaid Ameer Khan, Full-Stack Developer and AI Engineer"
+      },
       "jobTitle": "Full-Stack Developer & AI Engineer",
       "worksFor": {
         "@type": "Organization",
@@ -111,7 +118,7 @@
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "Junaid Ameer Khan - Web Development Services",
-      "image": "https://junaidportfolio-black.vercel.app/junaid-ameer-khan-developer.png",
+      "image": "https://junaidportfolio-black.vercel.app/junaid-ameer-khan.jpg",
       "url": "https://junaidportfolio-black.vercel.app/",
       "telephone": "+923112467786",
       "email": "junaidameerkhan555@gmail.com",
@@ -160,11 +167,23 @@
       "publisher": {
         "@type": "Person",
         "name": "Junaid Ameer Khan"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://junaidportfolio-black.vercel.app/#projects?q={search_term_string}",
-        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- JSON-LD: this page is the official profile of the person above -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://junaidportfolio-black.vercel.app/",
+      "name": "Junaid Ameer Khan | Full-Stack Developer & AI Engineer",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://junaidportfolio-black.vercel.app/#person",
+        "name": "Junaid Ameer Khan",
+        "image": "https://junaidportfolio-black.vercel.app/junaid-ameer-khan.jpg",
+        "url": "https://junaidportfolio-black.vercel.app/"
       }
     }
     </script>
@@ -174,7 +193,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown until React loads, so visitors and search engines get the name and photo at once -->
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;text-align:center;background:hsl(240,10%,3%);color:hsl(220,12%,98%);font-family:Roboto,sans-serif">
+        <img src="/junaid-ameer-khan.jpg" alt="Junaid Ameer Khan - Full-Stack Developer &amp; AI Engineer" width="200" height="200" style="width:200px;height:200px;border-radius:50%;object-fit:cover;object-position:top center" />
+        <h1 style="margin:0;font-size:1.75rem;font-weight:700">Junaid Ameer Khan</h1>
+        <p style="margin:0;color:hsl(220,12%,65%)">Full-Stack Developer &amp; AI Engineer in Lahore, Pakistan</p>
+      </div>
+    </div>
+    <script>
+      // Project, admin and legal pages should not flash the home profile
+      if (/^#(project\/|admin|privacy|terms)/.test(location.hash)) document.getElementById('root').textContent = ''
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
