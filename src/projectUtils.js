@@ -2,8 +2,8 @@
 // To add a category, add one line here: the public page and the admin form both read this list.
 export const CATEGORIES = [
   { id: 'ai',      label: 'AI & Automation',     blurb: 'Assistants, computer vision and workflow automation.' },
-  { id: 'seo',     label: 'SEO',                 blurb: 'Local, on-page and technical search optimization.' },
   { id: 'website', label: 'Website Development', blurb: 'Full-stack platforms, online stores and business websites.' },
+  { id: 'seo',     label: 'SEO',                 blurb: 'Local, on-page and technical search optimization.' },
 ]
 
 const AI_TAG  = /\b(ai|rag|llms?|nlp|openai|claude|tensorflow|computer vision|machine learning|automation|face recognition)\b/i

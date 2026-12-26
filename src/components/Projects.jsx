@@ -33,7 +33,7 @@ export default function Projects() {
       <div className="pj-wrap">
         <h2 className="pj-title">Projects</h2>
         <p className="pj-lead">
-          AI tools, search optimization and full-stack websites, built for real clients and users.
+          AI tools, full-stack websites and search optimization, built for real clients and users.
         </p>
 
         {status === 'loading' && <p className="pj-note">Loading projects…</p>}
