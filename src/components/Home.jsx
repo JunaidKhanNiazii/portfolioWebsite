@@ -194,21 +194,13 @@ export default function Home() {
             transitionDelay: '0.3s',
             order: 2,
           }}>
-            {/* Rotating ring */}
+            {/* Thin still ring around the photo */}
             <div style={{
               position: 'absolute',
-              width: '440px',
-              height: '440px',
+              width: '412px',
+              height: '412px',
               borderRadius: '50%',
-              border: '2px dashed var(--hero-ring)',
-              animation: 'spin-slow 18s linear infinite',
-            }} />
-            <div style={{
-              position: 'absolute',
-              width: '420px',
-              height: '420px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--hero-disc)',
+              border: '1.5px solid var(--hero-ring)',
             }} />
             <img
               src={profileImage}
@@ -224,6 +216,7 @@ export default function Home() {
                 objectPosition: 'top center',
                 borderRadius: '50%',
                 display: 'block',
+                boxShadow: 'var(--hero-shadow)',
               }}
             />
           </div>
@@ -266,8 +259,7 @@ export default function Home() {
           justify-content: center;
         }
         .banner-image-wrap img              { width: 200px !important; height: 200px !important; }
-        .banner-image-wrap > div:nth-child(1){ width: 230px !important; height: 230px !important; }
-        .banner-image-wrap > div:nth-child(2){ width: 218px !important; height: 218px !important; }
+        .banner-image-wrap > div { width: 222px !important; height: 222px !important; }
 
         /* ── DESKTOP 768px+ ── */
         @media (min-width: 768px) {
@@ -282,8 +274,7 @@ export default function Home() {
           .btn-row { justify-content: flex-start !important; }
           .mobile-socials { justify-content: flex-start; }
           .banner-image-wrap img              { width: 280px !important; height: 280px !important; }
-          .banner-image-wrap > div:nth-child(1){ width: 310px !important; height: 310px !important; }
-          .banner-image-wrap > div:nth-child(2){ width: 298px !important; height: 298px !important; }
+          .banner-image-wrap > div { width: 306px !important; height: 306px !important; }
         }
 
         /* ── DESKTOP 1024px+ ── */
@@ -292,13 +283,11 @@ export default function Home() {
           .banner-socials { visibility: visible !important; }
           .banner-grid h1 { font-size: clamp(2.65rem, 6vw, 4rem) !important; }
           .banner-image-wrap img              { width: 380px !important; height: 380px !important; }
-          .banner-image-wrap > div:nth-child(1){ width: 440px !important; height: 440px !important; }
-          .banner-image-wrap > div:nth-child(2){ width: 420px !important; height: 420px !important; }
+          .banner-image-wrap > div { width: 412px !important; height: 412px !important; }
           .mobile-socials { display: none !important; }
         }
 
         .social-icon-link:hover { color: var(--hero-accent) !important; transform: scale(1.2) !important; }
-        @keyframes spin-slow { to { transform: rotate(360deg); } }
       `}</style>
     </section>
   )

@@ -19,7 +19,7 @@
   --hero-accent: hsl(217, 80%, 65%);
   --hero-ring: hsl(217, 80%, 30%);
   --hero-pill: hsl(217, 80%, 40%);
-  --hero-disc: hsl(240, 10%, 10%);
+  --hero-shadow: none;
   --hero-btn: hsl(240, 10%, 15%);
   color-scheme: dark;
 }
@@ -37,7 +37,7 @@
   --hero-accent: hsl(217, 80%, 42%);
   --hero-ring: hsl(217, 70%, 72%);
   --hero-pill: hsl(217, 60%, 72%);
-  --hero-disc: hsl(217, 45%, 93%);
+  --hero-shadow: 0 22px 55px hsla(217, 60%, 35%, .28);
   --hero-btn: hsl(220, 22%, 92%);
   color-scheme: light;
 }
