@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedinIn, FaYoutube } from 'react-icons/fa'
+import { FaFacebookF, FaGithub, FaLinkedinIn, FaYoutube } from 'react-icons/fa'
 import { SiFiverr } from 'react-icons/si'
 import { goTo } from '../navigate'
 import Logo from './Logo'
@@ -13,6 +13,7 @@ const links = {
   'Follow Us': [
     { label: 'GitHub',     href: 'https://github.com/JunaidKhanNiazii' },
     { label: 'LinkedIn',   href: 'https://www.linkedin.com/in/junaidameerkhan/' },
+    { label: 'Facebook',   href: 'https://www.facebook.com/profile.php?id=100090766395497' },
     { label: 'YouTube',    href: 'https://www.youtube.com/@jdseller' },
     { label: 'Fiverr',     href: 'https://www.fiverr.com/users/junaiddevpro/' },
   ],
@@ -25,6 +26,7 @@ const links = {
 const socials = [
   { Icon: FaGithub,     href: 'https://github.com/JunaidKhanNiazii',                 label: 'GitHub'   },
   { Icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/junaidameerkhan/',         label: 'LinkedIn' },
+  { Icon: FaFacebookF,  href: 'https://www.facebook.com/profile.php?id=100090766395497', label: 'Facebook' },
   { Icon: FaYoutube,    href: 'https://www.youtube.com/@jdseller',                    label: 'YouTube'  },
   { Icon: SiFiverr,     href: 'https://www.fiverr.com/users/junaiddevpro/',           label: 'Fiverr'   },
 ]
