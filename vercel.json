@@ -11,5 +11,8 @@
   ],
   "redirects": [
     { "source": "/junaid-ameer-khan-developer.png", "destination": "/junaid-ameer-khan.jpg", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/project/:key", "destination": "/api/project?key=:key" }
   ]
 }
