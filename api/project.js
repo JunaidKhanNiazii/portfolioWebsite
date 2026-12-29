@@ -6,6 +6,25 @@ const FIREBASE_PROJECT = process.env.VITE_FIREBASE_PROJECT_ID || 'portfolio-1616
 const FIELDS = ['title', 'description', 'imageUrl'].map(f => `mask.fieldPaths=${f}`).join('&')
 const PROJECTS_URL = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/projects?pageSize=300&${FIELDS}`
 
+// Projects with their own link picture in public/images/share/<id>.png. The others use their cover.
+const SHARE_IMAGES = new Set([
+  '7grGOrtf8RljxME5gjXt',
+  'B8TLt1ULBRqv82AmFAP7',
+  'EWr1J97Tw65ztjZVktU6',
+  'If1lVKmo9uJhJMZ9yF8V',
+  'Mc0ggq351Zo2R9IabZbO',
+  'PeAzBXcuxgsnjLW75Fcg',
+  'RJRhhMx7YZqM13gyphwg',
+  'UKGfw4l9aOIR8Z7zurOE',
+  'WUbQ9CzZZF7akrei3lZZ',
+  'aMTibx89WDaLQtQtr2Pb',
+  'iMAfOy03iZEFv6rxyAOV',
+  'iPS048lG9czpieIu7ECY',
+  'ipA7heOuI393HtYhSz8r',
+  'kYT62zczP3X0eOA5v6cC',
+  'qDKOsBTwC8OLsoxwaQOW',
+])
+
 const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 const escapeHtml = (text) => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
@@ -30,6 +49,11 @@ function findProject(projects, key) {
     || projects.find(p => slug && slugify(p.title).startsWith(`${slug}-`))
 }
 
+function shareImage({ id, imageUrl }) {
+  if (SHARE_IMAGES.has(id)) return `${SITE}/images/share/${id}.png`
+  return /^https:\/\//.test(imageUrl) ? imageUrl : `${SITE}/junaid-ameer-khan.jpg`
+}
+
 export default async function handler(req, res) {
   const key = String(req.query.key || '').slice(0, 200)
   let project
@@ -46,8 +70,10 @@ export default async function handler(req, res) {
 
   const title = escapeHtml(project.title)
   const description = escapeHtml(project.description)
-  const url = `${SITE}/project/${encodeURIComponent(key)}`
-  const image = escapeHtml(/^https:\/\//.test(project.imageUrl) ? project.imageUrl : `${SITE}/junaid-ameer-khan.jpg`)
+  // LinkedIn keeps an old preview for days. Adding ?v=2 to a link makes it read the page again.
+  const version = /^\d{1,4}$/.test(req.query.v) ? `?v=${req.query.v}` : ''
+  const url = `${SITE}/project/${encodeURIComponent(key)}${version}`
+  const image = escapeHtml(shareImage(project))
   const target = `/#project/${encodeURIComponent(project.id)}`
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
