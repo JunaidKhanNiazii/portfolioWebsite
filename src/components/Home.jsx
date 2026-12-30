@@ -30,7 +30,8 @@ export default function Home() {
 
   return (
     <section id="home" style={{
-      minHeight: '100vh',
+      // Capped because Google renders the page on a very tall screen
+      minHeight: 'min(100vh, 1400px)',
       backgroundColor: 'var(--site-bg)', transition: 'background-color 0.3s',
       display: 'flex',
       alignItems: 'center',
@@ -260,6 +261,8 @@ export default function Home() {
         }
         .banner-image-wrap img              { width: 200px !important; height: 200px !important; }
         .banner-image-wrap > div { width: 222px !important; height: 222px !important; }
+
+        @media (max-width: 767px) { #home { min-height: min(100vh, 950px) !important; } }
 
         /* ── DESKTOP 768px+ ── */
         @media (min-width: 768px) {
